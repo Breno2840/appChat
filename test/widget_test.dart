@@ -47,7 +47,10 @@ void main() {
     await tester.pumpWidget(const SecureTalkApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Entrar'));
+    final loginButton = find.widgetWithText(FilledButton, 'Entrar');
+    await tester.ensureVisible(loginButton);
+    await tester.pumpAndSettle();
+    await tester.tap(loginButton);
     await tester.pumpAndSettle();
 
     expect(find.text('Informe um e-mail válido.'), findsOneWidget);
