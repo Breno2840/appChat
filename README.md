@@ -7,10 +7,11 @@ Aplicativo de mensagens em Flutter, planejado para utilizar os serviços nativos
 Fundação inicial do projeto:
 
 - Flutter com Material 3 e temas claro/escuro.
+- Identificador Android definido como `com.breno2840.securetalk` na geração da plataforma.
 - Riverpod preparado para gerenciamento de estado.
 - GoRouter preparado para navegação.
 - Configuração do Supabase prevista por variáveis de compilação, sem credenciais no código.
-- GitHub Actions para análise estática e testes.
+- GitHub Actions para análise estática, testes e geração de APK Android (artefato de CI).
 
 ## Requisitos
 
