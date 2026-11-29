@@ -15,6 +15,8 @@ void main() {
     await tester.pumpWidget(const SecureTalkApp());
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Criar conta'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Criar conta'));
     await tester.pumpAndSettle();
 
