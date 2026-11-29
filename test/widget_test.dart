@@ -2,7 +2,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:securetalk/app/secure_talk_app.dart';
 
 void main() {
+  setUp(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
+  });
+
   testWidgets('abre na tela de login', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(const SecureTalkApp());
     await tester.pumpAndSettle();
 
@@ -12,11 +21,14 @@ void main() {
   });
 
   testWidgets('permite navegar do login para o cadastro', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(const SecureTalkApp());
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Criar conta'));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Criar conta'));
     await tester.pumpAndSettle();
 
@@ -25,11 +37,14 @@ void main() {
   });
 
   testWidgets('valida os campos obrigatórios do login', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(const SecureTalkApp());
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Entrar'));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Entrar'));
     await tester.pumpAndSettle();
 
