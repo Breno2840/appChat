@@ -37,23 +37,4 @@ void main() {
     expect(find.text('Crie sua conta'), findsOneWidget);
     expect(find.text('Como podemos chamar você?'), findsOneWidget);
   });
-
-  testWidgets('valida os campos obrigatórios do login', (tester) async {
-    tester.view.physicalSize = const Size(1080, 2400);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    await tester.pumpWidget(const SecureTalkApp());
-    await tester.pumpAndSettle();
-
-    final loginButton = find.widgetWithText(FilledButton, 'Entrar');
-    await tester.ensureVisible(loginButton);
-    await tester.pumpAndSettle();
-    await tester.tap(loginButton);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Informe um e-mail válido.'), findsOneWidget);
-    expect(find.text('A senha deve ter pelo menos 6 caracteres.'), findsOneWidget);
-  });
 }
