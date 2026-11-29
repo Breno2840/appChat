@@ -2,10 +2,34 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:securetalk/app/secure_talk_app.dart';
 
 void main() {
-  testWidgets('exibe a identidade inicial do SecureTalk', (tester) async {
+  testWidgets('abre na tela de login', (tester) async {
     await tester.pumpWidget(const SecureTalkApp());
+    await tester.pumpAndSettle();
 
-    expect(find.text('SecureTalk'), findsOneWidget);
-    expect(find.text('Sua comunicação, com mais cuidado.'), findsOneWidget);
+    expect(find.text('Bem-vindo de volta'), findsOneWidget);
+    expect(find.text('Entrar'), findsOneWidget);
+    expect(find.text('Continuar com Google'), findsOneWidget);
+  });
+
+  testWidgets('permite navegar do login para o cadastro', (tester) async {
+    await tester.pumpWidget(const SecureTalkApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Criar conta'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Crie sua conta'), findsOneWidget);
+    expect(find.text('Como podemos chamar você?'), findsOneWidget);
+  });
+
+  testWidgets('valida os campos obrigatórios do login', (tester) async {
+    await tester.pumpWidget(const SecureTalkApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Entrar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Informe um e-mail válido.'), findsOneWidget);
+    expect(find.text('A senha deve ter pelo menos 6 caracteres.'), findsOneWidget);
   });
 }
