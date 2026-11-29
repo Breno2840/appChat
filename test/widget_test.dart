@@ -28,6 +28,8 @@ void main() {
     await tester.pumpWidget(const SecureTalkApp());
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Entrar'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Entrar'));
     await tester.pumpAndSettle();
 
