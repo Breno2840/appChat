@@ -13,7 +13,7 @@ class UnconfiguredAuthRepository implements AuthRepository {
   Future<AuthUser> signIn({
     required String email,
     required String password,
-  }) {
+  }) async {
     throw const AuthNotConfiguredException();
   }
 
@@ -22,12 +22,12 @@ class UnconfiguredAuthRepository implements AuthRepository {
     required String email,
     required String password,
     required String displayName,
-  }) {
+  }) async {
     throw const AuthNotConfiguredException();
   }
 
   @override
-  Future<void> sendPasswordResetEmail(String email) {
+  Future<void> sendPasswordResetEmail(String email) async {
     throw const AuthNotConfiguredException();
   }
 
