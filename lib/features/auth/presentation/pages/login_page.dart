@@ -1,19 +1,23 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class LoginPage extends StatefulWidget {
+import '../providers/auth_providers.dart';
+
+class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
 
   @override
-  State<LoginPage> createState() => _LoginPageState();
+  ConsumerState<LoginPage> createState() => _LoginPageState();
 }
 
-class _LoginPageState extends State<LoginPage> {
+class _LoginPageState extends ConsumerState<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
+  bool _submitting = false;
 
   @override
   void dispose() {
@@ -22,10 +26,27 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate() || _submitting) return;
+    setState(() => _submitting = true);
+    await ref.read(authControllerProvider.notifier).signIn(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+        );
+    if (!mounted) return;
+    setState(() => _submitting = false);
+    final result = ref.read(authControllerProvider);
+    if (result.hasError) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(result.error.toString())),
+      );
+    }
+  }
+
   void _showBackendNotice() {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('A autenticação será ativada na próxima etapa.'),
+        content: Text('A recuperação de senha será ativada com o backend.'),
       ),
     );
   }
@@ -60,21 +81,16 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           borderRadius: BorderRadius.circular(19),
                         ),
-                        child: Icon(
-                          Icons.forum_rounded,
-                          color: colors.onPrimary,
-                          size: 29,
-                        ),
+                        child: Icon(Icons.forum_rounded,
+                            color: colors.onPrimary, size: 29),
                       ),
                     ),
                     const SizedBox(height: 34),
-                    Text(
-                      'Bem-vindo de volta',
-                      style: textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.8,
-                      ),
-                    ),
+                    Text('Bem-vindo de volta',
+                        style: textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.8,
+                        )),
                     const SizedBox(height: 9),
                     Text(
                       'Entre na sua conta para continuar suas conversas.',
@@ -128,15 +144,14 @@ class _LoginPageState extends State<LoginPage> {
                         hintText: 'Digite sua senha',
                         prefixIcon: const Icon(Icons.lock_outline_rounded),
                         suffixIcon: IconButton(
-                          tooltip: _obscurePassword ? 'Mostrar senha' : 'Ocultar senha',
+                          tooltip:
+                              _obscurePassword ? 'Mostrar senha' : 'Ocultar senha',
                           onPressed: () => setState(
                             () => _obscurePassword = !_obscurePassword,
                           ),
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                          ),
+                          icon: Icon(_obscurePassword
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined),
                         ),
                       ),
                       validator: (value) {
@@ -145,20 +160,18 @@ class _LoginPageState extends State<LoginPage> {
                         }
                         return null;
                       },
-                      onFieldSubmitted: (_) {
-                        if (_formKey.currentState!.validate()) {
-                          _showBackendNotice();
-                        }
-                      },
+                      onFieldSubmitted: (_) => _submit(),
                     ),
                     const SizedBox(height: 28),
                     FilledButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          _showBackendNotice();
-                        }
-                      },
-                      child: const Text('Entrar'),
+                      onPressed: _submitting ? null : _submit,
+                      child: _submitting
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Text('Entrar'),
                     ),
                     const SizedBox(height: 22),
                     Row(
@@ -166,13 +179,11 @@ class _LoginPageState extends State<LoginPage> {
                         Expanded(child: Divider(color: colors.outlineVariant)),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 14),
-                          child: Text(
-                            'OU',
-                            style: textTheme.labelSmall?.copyWith(
-                              color: colors.onSurfaceVariant,
-                              letterSpacing: 1.2,
-                            ),
-                          ),
+                          child: Text('OU',
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                                letterSpacing: 1.2,
+                              )),
                         ),
                         Expanded(child: Divider(color: colors.outlineVariant)),
                       ],
@@ -194,12 +205,10 @@ class _LoginPageState extends State<LoginPage> {
                       alignment: WrapAlignment.center,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Text(
-                          'Ainda não tem uma conta? ',
-                          style: textTheme.bodyMedium?.copyWith(
-                            color: colors.onSurfaceVariant,
-                          ),
-                        ),
+                        Text('Ainda não tem uma conta? ',
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            )),
                         TextButton(
                           onPressed: () => context.go('/register'),
                           child: const Text('Criar conta'),
