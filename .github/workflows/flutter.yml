@@ -24,8 +24,6 @@ jobs:
           channel: stable
           cache: true
 
-      # The repository starts from a platform-neutral Flutter foundation.
-      # Generate the official Android host project in the CI workspace.
       - name: Generate Android host project
         run: flutter create . --platforms=android --org=com.breno2840 --project-name=securetalk
 
@@ -38,13 +36,26 @@ jobs:
       - name: Run tests
         run: flutter test
 
+      # Debug APK is the primary build for device testing and troubleshooting.
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: securetalk-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      # Keep a release build as a separate packaging check, not the test APK.
       - name: Build release APK
         run: flutter build apk --release
 
-      - name: Upload APK
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
-          name: securetalk-android-apk
+          name: securetalk-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
