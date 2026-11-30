@@ -98,7 +98,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           ),
                         ),
                         const SizedBox(height: 34),
-                        _FieldLabel('E-MAIL'),
+                        const _FieldLabel('E-MAIL'),
                         const SizedBox(height: 9),
                         _AuthTextField(
                           controller: _emailController,
@@ -167,8 +167,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           onPressed: _submitting ? null : _submit,
                         ),
                         const SizedBox(height: 23),
-                        Row(
-                          children: const [
+                        const Row(
+                          children: [
                             Expanded(child: Divider(color: Color(0xFF29334F))),
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 15),
