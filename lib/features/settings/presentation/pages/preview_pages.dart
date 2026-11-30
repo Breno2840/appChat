@@ -32,6 +32,19 @@ class SettingsPage extends StatelessWidget {
   ]));
 }
 
+
+class PasswordRecoveryPage extends StatelessWidget {
+  const PasswordRecoveryPage({super.key});
+  @override
+  Widget build(BuildContext context)=>_ScaffoldPage(title:'Recuperar acesso',child:ListView(padding:const EdgeInsets.all(24),children:[
+    const SizedBox(height:30),const Center(child:Icon(Icons.mark_email_read_outlined,color:_accent,size:58)),
+    const SizedBox(height:22),const Text('Vamos recuperar sua conta',textAlign:TextAlign.center,style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w800)),
+    const SizedBox(height:10),const Text('Informe o e-mail cadastrado. Quando a autenticação estiver conectada, enviaremos um link seguro.',textAlign:TextAlign.center,style:TextStyle(color:_muted,height:1.5)),
+    const SizedBox(height:28),const _PreviewField(hint:'Seu endereço de e-mail',icon:Icons.alternate_email),
+    const SizedBox(height:18),_PrimaryAction(label:'Enviar link de recuperação',onTap:()=>_notice(context)),
+  ]));
+}
+
 class NewConversationPage extends StatelessWidget {
   const NewConversationPage({super.key});
   @override
