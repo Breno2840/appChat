@@ -36,7 +36,9 @@ class _ChatPageState extends State<ChatPage> {
           Text(widget.online ? 'Online · demonstração' : 'Demonstração', style: const TextStyle(color: Color(0xFF8995B6), fontSize: 10)),
         ]),
       ]),
-      actions: const [Icon(Icons.more_vert, color: Color(0xFFB8B9FF)), SizedBox(width: 12)],
+      actions: [
+        IconButton(onPressed: () => context.push('/chat/info'), icon: const Icon(Icons.info_outline, color: Color(0xFFB8B9FF)), tooltip: 'Detalhes da conversa'),
+      ],
     ),
     body: Column(children: [
       Container(width: double.infinity, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9), color: const Color(0xFF252548), child: const Text('MODO DE TESTE · mensagens ficam somente neste aparelho', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFC5C4FF), fontSize: 10))),
