@@ -8,33 +8,41 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
   });
 
-  testWidgets('abre na tela de login', (tester) async {
+  Future<void> openLogin(WidgetTester tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(const SecureTalkApp());
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 2100));
+    await tester.pump();
+  }
 
-    expect(find.text('Bem-vindo de volta'), findsOneWidget);
-    expect(find.text('Entrar'), findsOneWidget);
-    expect(find.text('Continuar com Google'), findsOneWidget);
+  testWidgets('exibe a splash animada e segue para o login', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const SecureTalkApp());
+    expect(find.text('SecureTalk'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 2100));
+    await tester.pump();
+
+    expect(find.text('Que bom\nter você aqui.'), findsOneWidget);
+    expect(find.text('Entrar na minha conta'), findsOneWidget);
+    expect(find.text('Google'), findsOneWidget);
   });
 
   testWidgets('permite navegar do login para o cadastro', (tester) async {
-    tester.view.physicalSize = const Size(1080, 2400);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    await tester.pumpWidget(const SecureTalkApp());
-    await tester.pumpAndSettle();
+    await openLogin(tester);
 
     await tester.tap(find.text('Criar conta'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 800));
 
-    expect(find.text('Crie sua conta'), findsOneWidget);
-    expect(find.text('Como podemos chamar você?'), findsOneWidget);
+    expect(find.text('Sua próxima\nconversa começa aqui.'), findsOneWidget);
+    expect(find.text('SEU NOME'), findsOneWidget);
   });
 }
