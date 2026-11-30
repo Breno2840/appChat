@@ -98,10 +98,10 @@ class _HomePageState extends State<HomePage> {
                   sliver: SliverToBoxAdapter(child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(color: const Color(0xFF151E35), borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFF293653))),
-                    child: Row(children: [
-                      const Icon(Icons.shield_moon_outlined, color: Color(0xFF6BD6CD), size: 24),
-                      const SizedBox(width: 12),
-                      Expanded(child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    child: const Row(children: [
+                      Icon(Icons.shield_moon_outlined, color: Color(0xFF6BD6CD), size: 24),
+                      SizedBox(width: 12),
+                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text('Privacidade em construção', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
                         SizedBox(height: 4),
                         Text('Esta é uma prévia local. As mensagens ainda não são enviadas.', style: TextStyle(color: Color(0xFF8995B6), fontSize: 11, height: 1.4)),
