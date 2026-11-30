@@ -15,6 +15,7 @@ final appRouter = GoRouter(
     GoRoute(path: '/splash', builder: (context, state) => const SplashPage()),
     GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
     GoRoute(path: '/register', builder: (context, state) => const RegisterPage()),
+    GoRoute(path: '/recover', builder: (context, state) => const PasswordRecoveryPage()),
     GoRoute(
       path: '/home',
       redirect: (context, state) => kDebugMode ? null : '/login',
