@@ -122,7 +122,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             const _FieldLabel('SENHA'),
                             const Spacer(),
                             TextButton(
-                              onPressed: _showBackendNotice,
+                              onPressed: () => context.push('/recover'),
                               style: TextButton.styleFrom(
                                 foregroundColor: const Color(0xFF9DA2FF),
                                 padding: EdgeInsets.zero,
