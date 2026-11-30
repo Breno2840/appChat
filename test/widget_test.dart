@@ -35,6 +35,17 @@ void main() {
     expect(find.text('Google'), findsOneWidget);
   });
 
+  testWidgets('permite entrar como visitante no modo debug', (tester) async {
+    await openLogin(tester);
+
+    await tester.ensureVisible(find.text('Explorar como visitante'));
+    await tester.tap(find.text('Explorar como visitante'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('MODO VISITANTE · TESTE'), findsOneWidget);
+    expect(find.text('SecureTalk'), findsOneWidget);
+  });
+
   testWidgets('permite navegar do login para o cadastro', (tester) async {
     await openLogin(tester);
 
