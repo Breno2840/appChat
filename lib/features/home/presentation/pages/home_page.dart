@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../profile/presentation/widgets/multiavatar_avatar.dart';
-import '../../../settings/presentation/pages/preview_pages.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
