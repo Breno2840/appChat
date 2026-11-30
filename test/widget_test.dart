@@ -40,7 +40,8 @@ void main() {
 
     await tester.ensureVisible(find.text('Explorar como visitante'));
     await tester.tap(find.text('Explorar como visitante'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 850));
 
     expect(find.text('MODO VISITANTE · TESTE'), findsOneWidget);
     expect(find.text('SecureTalk'), findsOneWidget);
