@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../profile/presentation/widgets/multiavatar_avatar.dart';
+import '../../../settings/presentation/pages/preview_pages.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -26,7 +27,6 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     final filtered = _people.where((p) {
       final matches = p.name.toLowerCase().contains(_query.toLowerCase());
       final category = _filter == 'Todas' || (_filter == 'Não lidas' && p.unread > 0) || (_filter == 'Favoritas' && p.online);
@@ -51,9 +51,9 @@ class _HomePageState extends State<HomePage> {
                           const SizedBox(height: 5),
                           Text('Suas conversas, em um só lugar', style: TextStyle(color: Colors.white.withValues(alpha: .55), fontSize: 13)),
                         ])),
-                        IconButton(onPressed: () => setState(() => _tab = 2), icon: const Icon(Icons.account_circle_outlined), color: const Color(0xFFB8B9FF), iconSize: 28),
+                        IconButton(onPressed: () => setState(() => _tab = 3), icon: const Icon(Icons.account_circle_outlined), color: const Color(0xFFB8B9FF), iconSize: 28),
                         const SizedBox(width: 5),
-                        IconButton(onPressed: () => _showNotice(context), icon: const Icon(Icons.edit_square), color: const Color(0xFFB8B9FF), iconSize: 23),
+                        IconButton(onPressed: () => context.push('/new-chat'), icon: const Icon(Icons.edit_square), color: const Color(0xFFB8B9FF), iconSize: 23),
                       ]),
                       const SizedBox(height: 22),
                       Container(
@@ -75,7 +75,7 @@ class _HomePageState extends State<HomePage> {
                       ]),
                       const SizedBox(height: 26),
                       Row(children: [
-                        const Text('Mensagens', style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w750)),
+                        const Text('Mensagens', style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
                         const Spacer(),
                         Text('${_people.length} conversas', style: const TextStyle(color: Color(0xFF7783A3), fontSize: 12)),
                       ]),
@@ -111,6 +111,7 @@ class _HomePageState extends State<HomePage> {
                 ),
               ],
             ),
+            CallsPage(),
             _DiscoverPage(onOpenChat: (name, seed) => context.push('/chat', extra: {'name': name, 'seed': seed, 'online': true})),
             const _ProfilePage(),
           ],
@@ -126,6 +127,7 @@ class _HomePageState extends State<HomePage> {
           destinations: const [
             NavigationDestination(icon: Icon(Icons.chat_bubble_outline), selectedIcon: Icon(Icons.chat_bubble), label: 'Conversas'),
             NavigationDestination(icon: Icon(Icons.people_outline), selectedIcon: Icon(Icons.people), label: 'Contatos'),
+            NavigationDestination(icon: Icon(Icons.call_outlined), selectedIcon: Icon(Icons.call), label: 'Chamadas'),
             NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Perfil'),
           ],
         ),
@@ -232,15 +234,19 @@ class _ProfilePage extends StatelessWidget {
     const _ProfileOption(icon: Icons.face_retouching_natural, title: 'Avatar', value: 'Gerado pelo Multiavatar'),
     const _ProfileOption(icon: Icons.lock_outline, title: 'Privacidade', value: 'Configurações em desenvolvimento'),
     const _ProfileOption(icon: Icons.info_outline, title: 'Sobre o SecureTalk', value: 'Versão de desenvolvimento'),
+    const SizedBox(height: 18),
+    _ProfileOption(icon: Icons.settings_outlined, title: 'Configurações', value: 'Preferências e segurança', onTap: () => context.push('/settings')),
   ]);
 }
 
 class _ProfileOption extends StatelessWidget {
-  const _ProfileOption({required this.icon, required this.title, required this.value});
+  const _ProfileOption({required this.icon, required this.title, required this.value, this.onTap});
   final IconData icon;
   final String title, value;
+  final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) => ListTile(
+    onTap: onTap,
     contentPadding: const EdgeInsets.symmetric(vertical: 6),
     leading: Icon(icon, color: const Color(0xFFAAA8FF)),
     title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
