@@ -174,6 +174,23 @@ class _ProfileField extends StatelessWidget {
   );
 }
 
+
+class ChatInfoPage extends StatelessWidget {
+  const ChatInfoPage({super.key});
+  @override
+  Widget build(BuildContext context) => _SimplePage(title: 'Detalhes', child: ListView(padding: const EdgeInsets.all(22), children: [
+    const SizedBox(height: 12),
+    const Center(child: MultiavatarAvatar(seed: 'livia.martins', size: 88)),
+    const SizedBox(height: 14),
+    const Center(child: Text('Lívia Martins', style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700))),
+    const Center(child: Text('Contato de demonstração', style: TextStyle(color: _muted, fontSize: 12))),
+    const SizedBox(height: 26),
+    const ListTile(leading: Icon(Icons.photo_library_outlined, color: _accent), title: Text('Mídia compartilhada', style: TextStyle(color: Colors.white))),
+    const ListTile(leading: Icon(Icons.notifications_none, color: _accent), title: Text('Notificações', style: TextStyle(color: Colors.white))),
+    const ListTile(leading: Icon(Icons.lock_outline, color: _accent), title: Text('Privacidade', style: TextStyle(color: Colors.white))),
+  ]));
+}
+
 class _SimplePage extends StatelessWidget {
   const _SimplePage({required this.title, required this.child});
   final String title;
