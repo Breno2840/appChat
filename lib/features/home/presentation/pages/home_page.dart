@@ -49,7 +49,7 @@ class _HomePageState extends State<HomePage> {
                           const SizedBox(height: 5),
                           Text('Suas conversas, em um só lugar', style: TextStyle(color: Colors.white.withValues(alpha: .55), fontSize: 13)),
                         ])),
-                        IconButton(onPressed: () => setState(() => _tab = 3), icon: const Icon(Icons.account_circle_outlined), color: const Color(0xFFB8B9FF), iconSize: 28),
+                        IconButton(onPressed: () => setState(() => _tab = 2), icon: const Icon(Icons.account_circle_outlined), color: const Color(0xFFB8B9FF), iconSize: 28),
                         const SizedBox(width: 5),
                         IconButton(onPressed: () => context.push('/new-chat'), icon: const Icon(Icons.edit_square), color: const Color(0xFFB8B9FF), iconSize: 23),
                       ]),
@@ -83,22 +83,6 @@ class _HomePageState extends State<HomePage> {
                       return _ConversationTile(person: p, onTap: () => context.push('/chat', extra: {'name': p.name, 'seed': p.seed, 'online': p.online}));
                     }, childCount: filtered.length)),
                   ),
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(22, 22, 22, 30),
-                  sliver: SliverToBoxAdapter(child: Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(color: const Color(0xFF151E35), borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFF293653))),
-                    child: const Row(children: [
-                      Icon(Icons.shield_moon_outlined, color: Color(0xFF6BD6CD), size: 24),
-                      SizedBox(width: 12),
-                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('Privacidade em construção', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
-                        SizedBox(height: 4),
-                        Text('Esta é uma prévia local. As mensagens ainda não são enviadas.', style: TextStyle(color: Color(0xFF8995B6), fontSize: 11, height: 1.4)),
-                      ])),
-                    ]),
-                  )),
-                ),
               ],
             ),
             _DiscoverPage(onOpenChat: (name, seed) => context.push('/chat', extra: {'name': name, 'seed': seed, 'online': true})),
