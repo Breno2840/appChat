@@ -50,6 +50,7 @@ void main() {
   testWidgets('permite navegar do login para o cadastro', (tester) async {
     await openLogin(tester);
 
+    await tester.ensureVisible(find.text('Criar conta'));
     await tester.tap(find.text('Criar conta'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 800));
