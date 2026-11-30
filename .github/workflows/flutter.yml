@@ -36,6 +36,29 @@ jobs:
       - name: Run tests
         run: flutter test
 
+      # Retry Android NDK installation separately to tolerate transient SDK download failures.
+      - name: Install Android NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          NDK_DIR="$ANDROID_HOME/ndk/28.2.13676358"
+          for attempt in 1 2 3; do
+            if [ -d "$NDK_DIR" ] && [ -f "$NDK_DIR/source.properties" ]; then
+              echo "Android NDK already installed."
+              exit 0
+            fi
+            rm -rf "$NDK_DIR"
+            if "$SDKMANAGER" --install "ndk;28.2.13676358"; then
+              exit 0
+            fi
+            echo "NDK download attempt $attempt failed."
+            rm -rf "$NDK_DIR"
+            sleep 10
+          done
+          echo "Unable to install Android NDK after 3 attempts."
+          exit 1
+
       # Debug APK is the primary build for device testing and troubleshooting.
       - name: Build debug APK
         run: flutter build apk --debug
