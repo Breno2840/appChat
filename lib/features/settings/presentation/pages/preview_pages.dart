@@ -45,7 +45,7 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ),
         const SizedBox(height: 26),
-        _SectionTitle('Aparência'),
+        const _SectionTitle('Aparência'),
         ValueListenableBuilder<ThemeMode>(
           valueListenable: AppThemeController.mode,
           builder: (context, mode, _) => Card(
@@ -79,22 +79,22 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ),
         const SizedBox(height: 18),
-        _SectionTitle('Notificações'),
+        const _SectionTitle('Notificações'),
         Card(child: Column(children: [
           SwitchListTile(value: _sound, onChanged: (v) => setState(() => _sound = v), title: const Text('Som'), subtitle: const Text('Preferência de demonstração')),
           SwitchListTile(value: _vibration, onChanged: (v) => setState(() => _vibration = v), title: const Text('Vibração'), subtitle: const Text('Preferência de demonstração')),
           SwitchListTile(value: _preview, onChanged: (v) => setState(() => _preview = v), title: const Text('Prévia das mensagens'), subtitle: const Text('Preferência de demonstração')),
         ])),
         const SizedBox(height: 18),
-        _SectionTitle('Privacidade'),
-        Card(child: Column(children: const [
+        const _SectionTitle('Privacidade'),
+        const Card(child: Column(children: [
           _InfoTile(icon: Icons.lock_outline_rounded, title: 'Segurança', subtitle: 'Será ativada com a integração de contas'),
           _InfoTile(icon: Icons.backup_outlined, title: 'Backup', subtitle: 'Ainda não configurado'),
           _InfoTile(icon: Icons.devices_outlined, title: 'Dispositivos conectados', subtitle: 'Disponível após a implementação das sessões'),
           _InfoTile(icon: Icons.block_outlined, title: 'Contatos bloqueados', subtitle: 'Gerenciamento ainda não disponível'),
         ])),
         const SizedBox(height: 18),
-        _SectionTitle('Armazenamento e aplicativo'),
+        const _SectionTitle('Armazenamento e aplicativo'),
         Card(child: Column(children: const [
           _InfoTile(icon: Icons.storage_outlined, title: 'Armazenamento', subtitle: 'Gerenciamento de mídia em desenvolvimento'),
           _InfoTile(icon: Icons.language_outlined, title: 'Idioma', subtitle: 'Português'),
@@ -134,7 +134,7 @@ class _InfoTile extends StatelessWidget {
 class PasswordRecoveryPage extends StatelessWidget {
   const PasswordRecoveryPage({super.key});
   @override
-  Widget build(BuildContext context) => _SimplePage(title: 'Recuperar acesso', child: _NoticePage(icon: Icons.mark_email_read_outlined, title: 'Recuperação de acesso', message: 'A recuperação estará disponível quando o serviço de autenticação estiver conectado.'));
+  Widget build(BuildContext context) => const _SimplePage(title: 'Recuperar acesso', child: _NoticePage(icon: Icons.mark_email_read_outlined, title: 'Recuperação de acesso', message: 'A recuperação estará disponível quando o serviço de autenticação estiver conectado.'));
 }
 
 class NewConversationPage extends StatelessWidget {
