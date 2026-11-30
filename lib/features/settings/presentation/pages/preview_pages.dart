@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../profile/presentation/widgets/multiavatar_avatar.dart';
@@ -65,7 +66,7 @@ class EditProfilePage extends StatelessWidget {
   const EditProfilePage({super.key});
   @override
   Widget build(BuildContext context) => _ScaffoldPage(title: 'Editar perfil', child: ListView(padding: const EdgeInsets.all(22), children: [
-    const Center(child: _Avatar(seed:'securetalk.visitor',size:112)),
+    const Center(child: MultiavatarAvatar(seed:'securetalk.visitor',size:112)),
     TextButton.icon(onPressed:()=>_notice(context),icon:const Icon(Icons.photo_camera_outlined),label:const Text('Alterar avatar')),
     const SizedBox(height:20),
     const _PreviewField(hint:'Nome de exibição',icon:Icons.person_outline,initial:'Visitante'),
@@ -100,7 +101,7 @@ class ChatInfoPage extends StatelessWidget {
   const ChatInfoPage({super.key});
   @override
   Widget build(BuildContext context)=>_ScaffoldPage(title:'Detalhes da conversa',child:ListView(padding:const EdgeInsets.all(20),children:[
-    const Center(child:_Avatar(seed:'livia.martins',size:100)),
+    const Center(child:MultiavatarAvatar(seed:'livia.martins',size:100)),
     const SizedBox(height:14),const Center(child:Text('Lívia Martins',style:TextStyle(color:Colors.white,fontSize:20,fontWeight:FontWeight.w800))),
     const Center(child:Text('Contato demonstrativo',style:TextStyle(color:_muted))),
     const SizedBox(height:28),
