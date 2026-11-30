@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -200,6 +201,35 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             textStyle: const TextStyle(fontWeight: FontWeight.w600),
                           ),
                         ),
+                        if (kDebugMode) ...[
+                          const SizedBox(height: 18),
+                          OutlinedButton.icon(
+                            onPressed: () => context.go('/home'),
+                            icon: const Icon(Icons.explore_outlined, size: 19),
+                            label: const Text('Explorar como visitante'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: const Color(0xFFB9C3E4),
+                              side: const BorderSide(color: Color(0xFF455276)),
+                              minimumSize: const Size.fromHeight(52),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              textStyle: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          const Text(
+                            'Acesso temporário para testes. Não cria uma conta.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Color(0xFF7F8AA9),
+                              fontSize: 11,
+                            ),
+                          ),
+                        ],
                         const SizedBox(height: 30),
                         Wrap(
                           alignment: WrapAlignment.center,
