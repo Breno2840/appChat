@@ -8,148 +8,180 @@ const _panel = Color(0xFF151E35);
 const _muted = Color(0xFF8995B6);
 const _accent = Color(0xFFAAA8FF);
 
-class SettingsPage extends StatelessWidget {
+class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
   @override
-  Widget build(BuildContext context) => _ScaffoldPage(title: 'Configurações', child: ListView(padding: const EdgeInsets.all(18), children: [
-    const _SectionLabel('CONTA'),
-    _SettingsTile(icon: Icons.person_outline, title: 'Perfil', subtitle: 'Nome, foto e informações', onTap: () => context.push('/profile/edit')),
-    _SettingsTile(icon: Icons.lock_outline, title: 'Privacidade e segurança', subtitle: 'Bloqueio, sessões e proteção', onTap: () => context.push('/settings/security')),
-    _SettingsTile(icon: Icons.verified_user_outlined, title: 'Verificação de segurança', subtitle: 'Conferir códigos e dispositivos', onTap: () => context.push('/settings/verification')),
-    const SizedBox(height: 18),
-    const _SectionLabel('PREFERÊNCIAS'),
-    _SettingsTile(icon: Icons.notifications_none, title: 'Notificações', subtitle: 'Sons, alertas e prévias', onTap: () => context.push('/settings/notifications')),
-    _SettingsTile(icon: Icons.palette_outlined, title: 'Aparência', subtitle: 'Tema e personalização', onTap: () => context.push('/settings/appearance')),
-    _SettingsTile(icon: Icons.language, title: 'Idioma', subtitle: 'Português (Brasil)', onTap: () => _notice(context)),
-    const SizedBox(height: 18),
-    const _SectionLabel('DADOS E ARMAZENAMENTO'),
-    _SettingsTile(icon: Icons.storage_outlined, title: 'Armazenamento e dados', subtitle: 'Mídias, cache e uso de rede', onTap: () => context.push('/settings/storage')),
-    _SettingsTile(icon: Icons.backup_outlined, title: 'Backup e restauração', subtitle: 'Opções de cópia de segurança', onTap: () => _notice(context)),
-    const SizedBox(height: 18),
-    const _SectionLabel('SOBRE'),
-    _SettingsTile(icon: Icons.info_outline, title: 'Sobre o SecureTalk', subtitle: 'Versão e informações do aplicativo', onTap: () => context.push('/settings/about')),
-    const SizedBox(height: 20),
-    const Center(child: Text('SecureTalk · prévia de interface', style: TextStyle(color: _muted, fontSize: 11))),
-  ]));
+  State<SettingsPage> createState() => _SettingsPageState();
 }
 
+class _SettingsPageState extends State<SettingsPage> {
+  bool _messagePreview = true;
+  bool _sound = true;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: _bg,
+    appBar: AppBar(backgroundColor: _bg, foregroundColor: Colors.white, title: const Text('Configurações', style: TextStyle(fontWeight: FontWeight.w700)), elevation: 0),
+    body: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 30), children: [
+      InkWell(
+        onTap: () => context.push('/profile/edit'),
+        borderRadius: BorderRadius.circular(18),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(18)),
+          child: const Row(children: [
+            MultiavatarAvatar(seed: 'securetalk.visitor', size: 52),
+            SizedBox(width: 13),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Visitante SecureTalk', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15)),
+              SizedBox(height: 4),
+              Text('Editar perfil', style: TextStyle(color: _muted, fontSize: 12)),
+            ])),
+            Icon(Icons.chevron_right, color: _muted),
+          ]),
+        ),
+      ),
+      const SizedBox(height: 26),
+      const _Heading('Mensagens'),
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        value: _sound,
+        onChanged: (v) => setState(() => _sound = v),
+        activeThumbColor: _accent,
+        title: const Text('Som das mensagens', style: TextStyle(color: Colors.white, fontSize: 14)),
+        subtitle: const Text('Tocar som ao receber mensagens', style: TextStyle(color: _muted, fontSize: 11)),
+      ),
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        value: _messagePreview,
+        onChanged: (v) => setState(() => _messagePreview = v),
+        activeThumbColor: _accent,
+        title: const Text('Mostrar prévia', style: TextStyle(color: Colors.white, fontSize: 14)),
+        subtitle: const Text('Exibir o conteúdo nas notificações', style: TextStyle(color: _muted, fontSize: 11)),
+      ),
+      const SizedBox(height: 18),
+      const _Heading('Privacidade'),
+      const _SimpleTile(icon: Icons.lock_outline, title: 'Privacidade e segurança', subtitle: 'Proteção da sua conta', enabled: false),
+      const SizedBox(height: 8),
+      const _Heading('Aplicativo'),
+      const _SimpleTile(icon: Icons.palette_outlined, title: 'Aparência', subtitle: 'Tema escuro', enabled: false),
+      const _SimpleTile(icon: Icons.info_outline, title: 'Sobre o SecureTalk', subtitle: 'Versão de desenvolvimento', enabled: false),
+      const SizedBox(height: 22),
+      const Center(child: Text('Prévia do aplicativo · configurações salvas apenas nesta tela', style: TextStyle(color: _muted, fontSize: 10))),
+    ]),
+  );
+}
+
+class _Heading extends StatelessWidget {
+  const _Heading(this.label);
+  final String label;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(label, style: const TextStyle(color: _accent, fontSize: 13, fontWeight: FontWeight.w700)),
+  );
+}
+
+class _SimpleTile extends StatelessWidget {
+  const _SimpleTile({required this.icon, required this.title, required this.subtitle, required this.enabled});
+  final IconData icon;
+  final String title, subtitle;
+  final bool enabled;
+  @override
+  Widget build(BuildContext context) => ListTile(
+    contentPadding: EdgeInsets.zero,
+    leading: Icon(icon, color: _accent),
+    title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 14)),
+    subtitle: Text(subtitle, style: const TextStyle(color: _muted, fontSize: 11)),
+    trailing: Icon(enabled ? Icons.chevron_right : Icons.lock_outline, color: _muted, size: 18),
+    onTap: enabled ? () {} : null,
+  );
+}
 
 class PasswordRecoveryPage extends StatelessWidget {
   const PasswordRecoveryPage({super.key});
   @override
-  Widget build(BuildContext context)=>_ScaffoldPage(title:'Recuperar acesso',child:ListView(padding:const EdgeInsets.all(24),children:[
-    const SizedBox(height:30),const Center(child:Icon(Icons.mark_email_read_outlined,color:_accent,size:58)),
-    const SizedBox(height:22),const Text('Vamos recuperar sua conta',textAlign:TextAlign.center,style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w800)),
-    const SizedBox(height:10),const Text('Informe o e-mail cadastrado. Quando a autenticação estiver conectada, enviaremos um link seguro.',textAlign:TextAlign.center,style:TextStyle(color:_muted,height:1.5)),
-    const SizedBox(height:28),const _PreviewField(hint:'Seu endereço de e-mail',icon:Icons.alternate_email),
-    const SizedBox(height:18),_PrimaryAction(label:'Enviar link de recuperação',onTap:()=>_notice(context)),
+  Widget build(BuildContext context) => _SimplePage(title: 'Recuperar acesso', child: ListView(padding: const EdgeInsets.all(24), children: [
+    const SizedBox(height: 30),
+    const Icon(Icons.mark_email_read_outlined, color: _accent, size: 52),
+    const SizedBox(height: 20),
+    const Text('Esqueceu sua senha?', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700)),
+    const SizedBox(height: 10),
+    const Text('A recuperação de conta estará disponível quando o cadastro estiver conectado.', textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.5)),
   ]));
 }
 
 class NewConversationPage extends StatelessWidget {
   const NewConversationPage({super.key});
   @override
-  Widget build(BuildContext context) => _ScaffoldPage(title: 'Nova conversa', child: ListView(padding: const EdgeInsets.all(18), children: [
-    const Text('Comece uma conversa', style: TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.w800)),
+  Widget build(BuildContext context) => _SimplePage(title: 'Nova conversa', child: ListView(padding: const EdgeInsets.all(20), children: [
+    const Text('Quem você quer chamar?', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700)),
     const SizedBox(height: 8),
-    const Text('Encontre pessoas pelo nome de usuário ou número.', style: TextStyle(color: _muted)),
-    const SizedBox(height: 22),
-    const _PreviewField(hint: 'Buscar nome ou telefone', icon: Icons.search),
-    const SizedBox(height: 22),
-    const _SectionLabel('CONTATOS SUGERIDOS'),
+    const Text('Encontre alguém pelo nome.', style: TextStyle(color: _muted)),
+    const SizedBox(height: 18),
+    const _SearchField(),
+    const SizedBox(height: 18),
     for (final p in const [('Lívia Martins','livia.martins'),('Rafael Costa','rafael.costa'),('Mariana Alves','mariana.alves'),('Pedro Henrique','pedro.henrique')])
-      ListTile(leading: MultiavatarAvatar(seed:p.$2), title: Text(p.$1,style: const TextStyle(color:Colors.white)),subtitle: const Text('Sugestão demonstrativa',style:TextStyle(color:_muted,fontSize:11)),trailing: const Icon(Icons.chevron_right,color:_accent),onTap:()=>_notice(context)),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: MultiavatarAvatar(seed: p.$2, size: 46),
+        title: Text(p.$1, style: const TextStyle(color: Colors.white)),
+        trailing: const Icon(Icons.chevron_right, color: _muted),
+        onTap: () => context.push('/chat', extra: {'name': p.$1, 'seed': p.$2, 'online': true}),
+      ),
   ]));
+}
+
+class _SearchField extends StatelessWidget {
+  const _SearchField();
+  @override
+  Widget build(BuildContext context) => TextField(
+    style: const TextStyle(color: Colors.white),
+    decoration: InputDecoration(
+      hintText: 'Buscar contato',
+      hintStyle: const TextStyle(color: _muted),
+      prefixIcon: const Icon(Icons.search, color: _muted),
+      filled: true,
+      fillColor: _panel,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+    ),
+  );
 }
 
 class EditProfilePage extends StatelessWidget {
   const EditProfilePage({super.key});
   @override
-  Widget build(BuildContext context) => _ScaffoldPage(title: 'Editar perfil', child: ListView(padding: const EdgeInsets.all(22), children: [
-    const Center(child: MultiavatarAvatar(seed:'securetalk.visitor',size:112)),
-    TextButton.icon(onPressed:()=>_notice(context),icon:const Icon(Icons.photo_camera_outlined),label:const Text('Alterar avatar')),
-    const SizedBox(height:20),
-    const _PreviewField(hint:'Nome de exibição',icon:Icons.person_outline,initial:'Visitante'),
-    const SizedBox(height:14),
-    const _PreviewField(hint:'Nome de usuário',icon:Icons.alternate_email,initial:'visitante'),
-    const SizedBox(height:14),
-    const _PreviewField(hint:'Sobre você',icon:Icons.edit_note,initial:'Olá! Estou usando o SecureTalk.'),
-    const SizedBox(height:24),
-    _PrimaryAction(label:'Salvar alterações',onTap:()=>_notice(context)),
-    const SizedBox(height:12),
-    const Text('Edição de perfil será ativada após a configuração de contas.',textAlign:TextAlign.center,style:TextStyle(color:_muted,fontSize:11)),
+  Widget build(BuildContext context) => _SimplePage(title: 'Editar perfil', child: ListView(padding: const EdgeInsets.all(22), children: [
+    const Center(child: MultiavatarAvatar(seed: 'securetalk.visitor', size: 96)),
+    const SizedBox(height: 24),
+    const _ProfileField(label: 'Nome', value: 'Visitante'),
+    const SizedBox(height: 12),
+    const _ProfileField(label: 'Nome de usuário', value: 'visitante'),
+    const SizedBox(height: 12),
+    const _ProfileField(label: 'Sobre', value: 'Olá! Estou usando o SecureTalk.'),
+    const SizedBox(height: 20),
+    const Text('A edição será ativada quando as contas estiverem prontas.', textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 11)),
   ]));
 }
 
-class CallsPage extends StatelessWidget {
-  const CallsPage({super.key});
+class _ProfileField extends StatelessWidget {
+  const _ProfileField({required this.label, required this.value});
+  final String label, value;
   @override
-  Widget build(BuildContext context) => _ScaffoldPage(title:'Chamadas',child:ListView(padding:const EdgeInsets.all(20),children:[
-    const Text('Suas chamadas',style:TextStyle(color:Colors.white,fontSize:24,fontWeight:FontWeight.w800)),
-    const SizedBox(height:8),const Text('Áudio e vídeo em um só lugar.',style:TextStyle(color:_muted)),
-    const SizedBox(height:30),
-    const Center(child:Icon(Icons.call_end, size:52,color:_accent)),
-    const SizedBox(height:14),
-    const Center(child:Text('Nenhuma chamada ainda',style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w700))),
-    const SizedBox(height:8),
-    const Center(child:Text('O histórico aparecerá aqui quando as chamadas estiverem disponíveis.',textAlign:TextAlign.center,style:TextStyle(color:_muted))),
-    const SizedBox(height:24),_PrimaryAction(label:'Iniciar chamada (em breve)',onTap:()=>_notice(context)),
-  ]));
+  Widget build(BuildContext context) => TextFormField(
+    initialValue: value,
+    style: const TextStyle(color: Colors.white),
+    decoration: InputDecoration(labelText: label, labelStyle: const TextStyle(color: _muted), filled: true, fillColor: _panel, border: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: BorderSide.none)),
+  );
 }
 
-class ChatInfoPage extends StatelessWidget {
-  const ChatInfoPage({super.key});
+class _SimplePage extends StatelessWidget {
+  const _SimplePage({required this.title, required this.child});
+  final String title;
+  final Widget child;
   @override
-  Widget build(BuildContext context)=>_ScaffoldPage(title:'Detalhes da conversa',child:ListView(padding:const EdgeInsets.all(20),children:[
-    const Center(child:MultiavatarAvatar(seed:'livia.martins',size:100)),
-    const SizedBox(height:14),const Center(child:Text('Lívia Martins',style:TextStyle(color:Colors.white,fontSize:20,fontWeight:FontWeight.w800))),
-    const Center(child:Text('Contato demonstrativo',style:TextStyle(color:_muted))),
-    const SizedBox(height:28),
-    const _SettingsTile(icon:Icons.photo_library_outlined,title:'Mídia, links e documentos',subtitle:'Arquivos compartilhados',onTap:null),
-    const _SettingsTile(icon:Icons.notifications_none,title:'Notificações',subtitle:'Personalizar alertas',onTap:null),
-    const _SettingsTile(icon:Icons.lock_outline,title:'Criptografia',subtitle:'Informações de segurança',onTap:null),
-    const _SettingsTile(icon:Icons.block,title:'Bloquear contato',subtitle:'Indisponível na prévia',onTap:null),
-  ]));
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: _bg,
+    appBar: AppBar(backgroundColor: _bg, foregroundColor: Colors.white, title: Text(title), elevation: 0),
+    body: SafeArea(child: child),
+  );
 }
-
-class FeaturePage extends StatelessWidget {
-  const FeaturePage({super.key,required this.title,required this.subtitle,required this.icon,required this.items});
-  final String title,subtitle;
-  final IconData icon;
-  final List<String> items;
-  @override
-  Widget build(BuildContext context)=>_ScaffoldPage(title:title,child:ListView(padding:const EdgeInsets.all(20),children:[
-    const SizedBox(height:18),Center(child:Icon(icon,color:_accent,size:54)),const SizedBox(height:16),
-    Center(child:Text(title,style:const TextStyle(color:Colors.white,fontSize:22,fontWeight:FontWeight.w800))),
-    const SizedBox(height:8),Text(subtitle,textAlign:TextAlign.center,style:const TextStyle(color:_muted)),
-    const SizedBox(height:24),
-    for(final item in items) _SettingsTile(icon:Icons.tune,title:item,subtitle:'Disponível após configurar os serviços',onTap:()=>_notice(context)),
-    const SizedBox(height:18),const Text('Esta tela faz parte da prévia visual. Nenhuma configuração altera uma conta real.',textAlign:TextAlign.center,style:TextStyle(color:_muted,fontSize:11)),
-  ]));
-}
-
-class _ScaffoldPage extends StatelessWidget {
-  const _ScaffoldPage({required this.title,required this.child});
-  final String title;final Widget child;
-  @override
-  Widget build(BuildContext context)=>Scaffold(backgroundColor:_bg,appBar:AppBar(backgroundColor:_bg,foregroundColor:Colors.white,title:Text(title,style:const TextStyle(fontWeight:FontWeight.w700)), elevation:0),body:SafeArea(child:child));
-}
-class _SectionLabel extends StatelessWidget {
-  const _SectionLabel(this.value);final String value;
-  @override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.only(left:8,bottom:9),child:Text(value,style:const TextStyle(color:_accent,fontSize:10,fontWeight:FontWeight.w800,letterSpacing:1.3)));
-}
-class _SettingsTile extends StatelessWidget {
-  const _SettingsTile({required this.icon,required this.title,required this.subtitle,this.onTap});
-  final IconData icon;final String title,subtitle;final VoidCallback? onTap;
-  @override Widget build(BuildContext context)=>Container(margin:const EdgeInsets.only(bottom:7),decoration:BoxDecoration(color:_panel,borderRadius:BorderRadius.circular(15)),child:ListTile(onTap:onTap,leading:Icon(icon,color:_accent),title:Text(title,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w600,fontSize:13)),subtitle:Text(subtitle,style:const TextStyle(color:_muted,fontSize:11)),trailing:const Icon(Icons.chevron_right,color:_muted,size:19)));
-}
-class _PreviewField extends StatelessWidget {
-  const _PreviewField({required this.hint,required this.icon,this.initial});
-  final String hint;final IconData icon;final String? initial;
-  @override Widget build(BuildContext context)=>TextFormField(initialValue:initial,style:const TextStyle(color:Colors.white),decoration:InputDecoration(prefixIcon:Icon(icon,color:_muted),hintText:hint,hintStyle:const TextStyle(color:_muted),filled:true,fillColor:_panel,border:OutlineInputBorder(borderRadius:BorderRadius.circular(14),borderSide:BorderSide.none)));
-}
-class _PrimaryAction extends StatelessWidget {
-  const _PrimaryAction({required this.label,required this.onTap});final String label;final VoidCallback onTap;
-  @override Widget build(BuildContext context)=>FilledButton(onPressed:onTap,style:FilledButton.styleFrom(backgroundColor:const Color(0xFF5B59CE),foregroundColor:Colors.white,minimumSize:const Size.fromHeight(52),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15))),child:Text(label));
-}
-void _notice(BuildContext context)=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Esta função será ativada em uma próxima etapa.')));
