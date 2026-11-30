@@ -14,7 +14,6 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _tab = 0;
-  String _filter = 'Todas';
   String _query = '';
 
   static const _people = [
@@ -29,8 +28,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final filtered = _people.where((p) {
       final matches = p.name.toLowerCase().contains(_query.toLowerCase());
-      final category = _filter == 'Todas' || (_filter == 'Não lidas' && p.unread > 0) || (_filter == 'Favoritas' && p.online);
-      return matches && category;
+      return matches;
     }).toList();
 
     return Scaffold(
@@ -65,15 +63,7 @@ class _HomePageState extends State<HomePage> {
                           decoration: const InputDecoration(border: InputBorder.none, hintText: 'Buscar conversas', hintStyle: TextStyle(color: Color(0xFF7783A3)), icon: Icon(Icons.search, color: Color(0xFF8995B6))),
                         ),
                       ),
-                      const SizedBox(height: 18),
-                      Row(children: [
-                        _FilterChip(label: 'Todas', selected: _filter == 'Todas', onTap: () => setState(() => _filter = 'Todas')),
-                        const SizedBox(width: 8),
-                        _FilterChip(label: 'Não lidas', selected: _filter == 'Não lidas', onTap: () => setState(() => _filter = 'Não lidas')),
-                        const SizedBox(width: 8),
-                        _FilterChip(label: 'Favoritas', selected: _filter == 'Favoritas', onTap: () => setState(() => _filter = 'Favoritas')),
-                      ]),
-                      const SizedBox(height: 26),
+                      const SizedBox(height: 25),
                       Row(children: [
                         const Text('Mensagens', style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
                         const Spacer(),
@@ -112,7 +102,6 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
             _DiscoverPage(onOpenChat: (name, seed) => context.push('/chat', extra: {'name': name, 'seed': seed, 'online': true})),
-            const CallsPage(),
             const _ProfilePage(),
           ],
         ),
@@ -127,7 +116,6 @@ class _HomePageState extends State<HomePage> {
           destinations: const [
             NavigationDestination(icon: Icon(Icons.chat_bubble_outline), selectedIcon: Icon(Icons.chat_bubble), label: 'Conversas'),
             NavigationDestination(icon: Icon(Icons.people_outline), selectedIcon: Icon(Icons.people), label: 'Contatos'),
-            NavigationDestination(icon: Icon(Icons.call_outlined), selectedIcon: Icon(Icons.call), label: 'Chamadas'),
             NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Perfil'),
           ],
         ),
@@ -141,23 +129,6 @@ class _Person {
   final String name, message, time, seed;
   final bool online;
   final int unread;
-}
-
-class _FilterChip extends StatelessWidget {
-  const _FilterChip({required this.label, required this.selected, required this.onTap});
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) => InkWell(
-    borderRadius: BorderRadius.circular(30),
-    onTap: onTap,
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 9),
-      decoration: BoxDecoration(color: selected ? const Color(0xFF5554C9) : const Color(0xFF151E35), borderRadius: BorderRadius.circular(30), border: Border.all(color: selected ? const Color(0xFF7774F2) : const Color(0xFF2A3653))),
-      child: Text(label, style: TextStyle(color: selected ? Colors.white : const Color(0xFF9AA5C4), fontSize: 12, fontWeight: FontWeight.w600)),
-    ),
-  );
 }
 
 class _ConversationTile extends StatelessWidget {
