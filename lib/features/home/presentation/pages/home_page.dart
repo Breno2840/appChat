@@ -119,14 +119,20 @@ class _ConversationTile extends StatelessWidget {
   final _Person person;
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 5),
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(17),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-        child: Row(children: [
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(bottom: 9),
+    decoration: BoxDecoration(
+      color: const Color(0xFF111A2D),
+      borderRadius: BorderRadius.circular(19),
+    ),
+    child: Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(19),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 13),
+          child: Row(children: [
           Stack(children: [
             MultiavatarAvatar(seed: person.seed, size: 54),
             if (person.online) Positioned(right: 0, bottom: 1, child: Container(width: 12, height: 12, decoration: BoxDecoration(color: const Color(0xFF43D5AE), shape: BoxShape.circle, border: Border.all(color: const Color(0xFF080D1B), width: 2)))),
@@ -143,7 +149,8 @@ class _ConversationTile extends StatelessWidget {
             const SizedBox(height: 8),
             if (person.unread > 0) Container(width: 19, height: 19, alignment: Alignment.center, decoration: const BoxDecoration(color: Color(0xFF6966E9), shape: BoxShape.circle), child: Text('${person.unread}', style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700))),
           ]),
-        ]),
+          ]),
+        ),
       ),
     ),
   );
