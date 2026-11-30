@@ -2,13 +2,18 @@ import 'package:go_router/go_router.dart';
 
 import '../features/auth/presentation/pages/login_page.dart';
 import '../features/auth/presentation/pages/register_page.dart';
+import '../features/auth/presentation/pages/splash_page.dart';
 
 final appRouter = GoRouter(
-  initialLocation: '/login',
+  initialLocation: '/splash',
   routes: [
     GoRoute(
       path: '/',
-      redirect: (context, state) => '/login',
+      redirect: (context, state) => '/splash',
+    ),
+    GoRoute(
+      path: '/splash',
+      builder: (context, state) => const SplashPage(),
     ),
     GoRoute(
       path: '/login',
