@@ -34,7 +34,22 @@ class HomePage extends StatelessWidget {
                       color: colors.onPrimaryContainer,
                     ),
                   ),
-                  const SizedBox(height: 28),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: colors.tertiaryContainer,
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: Text(
+                      'MODO VISITANTE · TESTE',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: colors.onTertiaryContainer,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1,
+                          ),
+                    ),
+                  ),
+                  const SizedBox(height: 22),
                   Text(
                     'SecureTalk',
                     style: Theme.of(context).textTheme.headlineLarge?.copyWith(
@@ -51,8 +66,8 @@ class HomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 28),
                   Text(
-                    'Fundação do aplicativo criada. As próximas etapas serão '
-                    'a configuração segura do Supabase e os fluxos de autenticação.',
+                    'Você entrou sem criar uma conta. Esta área é temporária e serve '
+                    'para testar a navegação enquanto preparamos a autenticação e as conversas.',
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           height: 1.5,
                           color: colors.onSurfaceVariant,
