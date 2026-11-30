@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../profile/presentation/widgets/multiavatar_avatar.dart';
 
 const _bg = Color(0xFF080D1B);
 const _panel = Color(0xFF151E35);
@@ -43,7 +44,7 @@ class NewConversationPage extends StatelessWidget {
     const SizedBox(height: 22),
     const _SectionLabel('CONTATOS SUGERIDOS'),
     for (final p in const [('Lívia Martins','livia.martins'),('Rafael Costa','rafael.costa'),('Mariana Alves','mariana.alves'),('Pedro Henrique','pedro.henrique')])
-      ListTile(leading: _Avatar(seed:p.$2), title: Text(p.$1,style: const TextStyle(color:Colors.white)),subtitle: const Text('Sugestão demonstrativa',style:TextStyle(color:_muted,fontSize:11)),trailing: const Icon(Icons.chevron_right,color:_accent),onTap:()=>_notice(context)),
+      ListTile(leading: MultiavatarAvatar(seed:p.$2), title: Text(p.$1,style: const TextStyle(color:Colors.white)),subtitle: const Text('Sugestão demonstrativa',style:TextStyle(color:_muted,fontSize:11)),trailing: const Icon(Icons.chevron_right,color:_accent),onTap:()=>_notice(context)),
   ]));
 }
 
