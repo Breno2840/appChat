@@ -33,9 +33,21 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: const Color(0xFF080D1B),
       body: SafeArea(
-        child: IndexedStack(
-          index: _tab,
-          children: [
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 220),
+          reverseDuration: const Duration(milliseconds: 180),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: SlideTransition(
+              position: Tween<Offset>(begin: const Offset(0, .015), end: Offset.zero).animate(animation),
+              child: child,
+            ),
+          ),
+          child: KeyedSubtree(
+            key: ValueKey(_tab),
+            child: [
             CustomScrollView(
               slivers: [
                 SliverPadding(
@@ -86,25 +98,61 @@ class _HomePageState extends State<HomePage> {
             ),
             _DiscoverPage(onOpenChat: (name, seed) => context.push('/chat', extra: {'name': name, 'seed': seed, 'online': true})),
             const _ProfilePage(),
-          ],
+          ][_tab],
+          ),
         ),
       ),
-      bottomNavigationBar: Container(
-        decoration: const BoxDecoration(color: Color(0xFF10182B), border: Border(top: BorderSide(color: Color(0xFF26324D)))),
-        child: NavigationBar(
-          backgroundColor: const Color(0xFF10182B),
-          indicatorColor: const Color(0xFF343568),
-          selectedIndex: _tab,
-          onDestinationSelected: (v) => setState(() => _tab = v),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.chat_bubble_outline), selectedIcon: Icon(Icons.chat_bubble), label: 'Conversas'),
-            NavigationDestination(icon: Icon(Icons.people_outline), selectedIcon: Icon(Icons.people), label: 'Contatos'),
-            NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Perfil'),
-          ],
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 7, 24, 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              _BottomItem(icon: Icons.chat_bubble_outline_rounded, selectedIcon: Icons.chat_bubble_rounded, label: 'Conversas', selected: _tab == 0, onTap: () => setState(() => _tab = 0)),
+              _BottomItem(icon: Icons.people_outline_rounded, selectedIcon: Icons.people_rounded, label: 'Contatos', selected: _tab == 1, onTap: () => setState(() => _tab = 1)),
+              _BottomItem(icon: Icons.person_outline_rounded, selectedIcon: Icons.person_rounded, label: 'Perfil', selected: _tab == 2, onTap: () => setState(() => _tab = 2)),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _BottomItem extends StatelessWidget {
+  const _BottomItem({required this.icon, required this.selectedIcon, required this.label, required this.selected, required this.onTap});
+  final IconData icon, selectedIcon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    label: label,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 190),
+        curve: Curves.easeOutCubic,
+        padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 8),
+        decoration: BoxDecoration(
+          color: selected ? const Color(0xFF25264B) : Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(selected ? selectedIcon : icon, size: 20, color: selected ? const Color(0xFFC4C2FF) : const Color(0xFF8995B6)),
+          AnimatedSize(duration: const Duration(milliseconds: 190), curve: Curves.easeOutCubic, child: selected ? Row(children: [
+            const SizedBox(width: 7),
+            Text(label, style: const TextStyle(color: Color(0xFFC4C2FF), fontSize: 12, fontWeight: FontWeight.w600)),
+          ]) : const SizedBox(width: 0)),
+        ]),
+      ),
+    ),
+  );
 }
 
 class _Person {
