@@ -76,14 +76,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         const AuthBrand(),
-                        const SizedBox(height: 54),
+                        const SizedBox(height: 20),
                         const AuthEyebrow(label: 'Sua conversa, protegida'),
                         const SizedBox(height: 15),
                         const Text(
                           'Que bom\nter você aqui.',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 38,
+                            fontSize: 32,
                             height: 1.08,
                             fontWeight: FontWeight.w800,
                             letterSpacing: -1.5,
@@ -98,7 +98,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             height: 1.5,
                           ),
                         ),
-                        const SizedBox(height: 34),
+                        const SizedBox(height: 24),
                         const _FieldLabel('E-MAIL'),
                         const SizedBox(height: 9),
                         _AuthTextField(
@@ -161,13 +161,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           },
                           onSubmitted: (_) => _submit(),
                         ),
-                        const SizedBox(height: 27),
+                        const SizedBox(height: 20),
                         _GradientButton(
                           label: 'Entrar na minha conta',
                           loading: _submitting,
                           onPressed: _submitting ? null : _submit,
                         ),
-                        const SizedBox(height: 23),
+                        const SizedBox(height: 16),
                         const Row(
                           children: [
                             Expanded(child: Divider(color: Color(0xFF29334F))),
@@ -196,7 +196,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             side: const BorderSide(color: Color(0xFF35405F)),
                             minimumSize: const Size.fromHeight(54),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(13),
                             ),
                             textStyle: const TextStyle(fontWeight: FontWeight.w600),
                           ),
@@ -252,7 +252,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 22),
+                        const SizedBox(height: 14),
                         const Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -385,8 +385,8 @@ class _GradientButton extends StatelessWidget {
           boxShadow: [
             BoxShadow(
               color: const Color(0xFF625FE8).withValues(alpha: .25),
-              blurRadius: 22,
-              offset: const Offset(0, 9),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
@@ -397,7 +397,7 @@ class _GradientButton extends StatelessWidget {
             foregroundColor: Colors.white,
             shadowColor: Colors.transparent,
             disabledBackgroundColor: Colors.transparent,
-            minimumSize: const Size.fromHeight(56),
+            minimumSize: const Size.fromHeight(50),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
             ),
