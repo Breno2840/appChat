@@ -95,7 +95,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ])),
         const SizedBox(height: 18),
         const _SectionTitle('Armazenamento e aplicativo'),
-        Card(child: Column(children: const [
+        const Card(child: Column(children: [
           _InfoTile(icon: Icons.storage_outlined, title: 'Armazenamento', subtitle: 'Gerenciamento de mídia em desenvolvimento'),
           _InfoTile(icon: Icons.language_outlined, title: 'Idioma', subtitle: 'Português'),
           _InfoTile(icon: Icons.info_outline_rounded, title: 'Sobre o SecureTalk', subtitle: 'Versão de desenvolvimento'),
