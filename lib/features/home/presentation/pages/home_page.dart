@@ -111,8 +111,8 @@ class _HomePageState extends State<HomePage> {
                 ),
               ],
             ),
-            CallsPage(),
             _DiscoverPage(onOpenChat: (name, seed) => context.push('/chat', extra: {'name': name, 'seed': seed, 'online': true})),
+            CallsPage(),
             const _ProfilePage(),
           ],
         ),
@@ -134,8 +134,6 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
-
-  void _showNotice(BuildContext context) => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('A criação de conversas será conectada ao serviço de mensagens.')));
 }
 
 class _Person {
