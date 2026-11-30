@@ -138,8 +138,4 @@ class _PrimaryAction extends StatelessWidget {
   const _PrimaryAction({required this.label,required this.onTap});final String label;final VoidCallback onTap;
   @override Widget build(BuildContext context)=>FilledButton(onPressed:onTap,style:FilledButton.styleFrom(backgroundColor:const Color(0xFF5B59CE),foregroundColor:Colors.white,minimumSize:const Size.fromHeight(52),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15))),child:Text(label));
 }
-class _Avatar extends StatelessWidget {
-  const _Avatar({required this.seed,this.size=48});final String seed;final double size;
-  @override Widget build(BuildContext context)=>Container(width:size,height:size,alignment:Alignment.center,decoration:BoxDecoration(color:const Color(0xFF33345F),borderRadius:BorderRadius.circular(size*.32)),child:Icon(Icons.face_retouching_natural,color:Colors.white,size:size*.55));
-}
 void _notice(BuildContext context)=>ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Esta função será ativada em uma próxima etapa.')));
