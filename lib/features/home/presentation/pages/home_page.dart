@@ -101,7 +101,7 @@ class _HomePageState extends State<HomePage> {
                     child: Row(children: [
                       const Icon(Icons.shield_moon_outlined, color: Color(0xFF6BD6CD), size: 24),
                       const SizedBox(width: 12),
-                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: const [
+                      Expanded(child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text('Privacidade em construção', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
                         SizedBox(height: 4),
                         Text('Esta é uma prévia local. As mensagens ainda não são enviadas.', style: TextStyle(color: Color(0xFF8995B6), fontSize: 11, height: 1.4)),
@@ -112,7 +112,7 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
             _DiscoverPage(onOpenChat: (name, seed) => context.push('/chat', extra: {'name': name, 'seed': seed, 'online': true})),
-            CallsPage(),
+            const CallsPage(),
             const _ProfilePage(),
           ],
         ),
