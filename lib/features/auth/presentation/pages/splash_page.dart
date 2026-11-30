@@ -1,119 +1,46 @@
 import 'dart:async';
-
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../widgets/auth_visuals.dart';
-
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
-
   @override
   State<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends State<SplashPage>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _markController = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  )..forward();
-  Timer? _navigationTimer;
-
+class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 650))..forward();
+  Timer? _timer;
   @override
   void initState() {
     super.initState();
-    _navigationTimer = Timer(const Duration(milliseconds: 1900), () {
-      if (mounted) context.go('/login');
-    });
+    _timer = Timer(const Duration(milliseconds: 1300), () { if (mounted) context.go('/login'); });
   }
-
   @override
-  void dispose() {
-    _navigationTimer?.cancel();
-    _markController.dispose();
-    super.dispose();
-  }
+  void dispose() { _timer?.cancel(); _controller.dispose(); super.dispose(); }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF080D1B),
-      body: AuthBackdrop(
-        child: Center(
-          child: AnimatedBuilder(
-            animation: CurvedAnimation(
-              parent: _markController,
-              curve: Curves.easeOutBack,
-            ),
-            builder: (context, child) {
-              final value = _markController.value;
-              return Opacity(
-                opacity: value,
-                child: Transform.scale(
-                  scale: .78 + .22 * value,
-                  child: child,
-                ),
-              );
-            },
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 82,
-                  height: 82,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(27),
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [Color(0xFF817CFF), Color(0xFF4B50D8), Color(0xFF22B8D2)],
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF6968FF).withValues(alpha: .38),
-                        blurRadius: 38,
-                        spreadRadius: 2,
-                      ),
-                    ],
-                  ),
-                  child: const Icon(Icons.forum_rounded, color: Colors.white, size: 40),
-                ),
-                const SizedBox(height: 22),
-                const Text(
-                  'SecureTalk',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 29,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -1,
-                  ),
-                ),
-                const SizedBox(height: 9),
-                const Text(
-                  'CONEXÕES COM MAIS PRIVACIDADE',
-                  style: TextStyle(
-                    color: Color(0xFF9FA9D2),
-                    fontSize: 9,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 2,
-                  ),
-                ),
-                const SizedBox(height: 38),
-                const SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Color(0xFF7772F4),
-                  ),
-                ),
-              ],
-            ),
+    final colors = Theme.of(context).colorScheme;
+    return Scaffold(body: Center(child: FadeTransition(
+      opacity: CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+      child: ScaleTransition(
+        scale: Tween<double>(begin: .94, end: 1).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic)),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Container(
+            width: 76, height: 76,
+            decoration: BoxDecoration(color: colors.primaryContainer, borderRadius: BorderRadius.circular(26)),
+            child: Icon(Icons.forum_rounded, color: colors.onPrimaryContainer, size: 36),
           ),
-        ),
+          const SizedBox(height: 18),
+          Text('SecureTalk', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w600)),
+          const SizedBox(height: 7),
+          Text('Conversas com mais privacidade', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant)),
+          const SizedBox(height: 30),
+          SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: colors.primary)),
+        ]),
       ),
-    );
+    )));
   }
 }
