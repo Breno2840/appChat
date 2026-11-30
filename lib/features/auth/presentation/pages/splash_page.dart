@@ -50,7 +50,7 @@ class _SplashPageState extends State<SplashPage>
             builder: (context, child) {
               final value = _markController.value;
               return Opacity(
-                opacity: value.clamp(0.0, 1.0),
+                opacity: value,
                 child: Transform.scale(
                   scale: .78 + .22 * value,
                   child: child,
