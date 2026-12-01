@@ -29,9 +29,9 @@ void main() {
     expect(find.text('SecureTalk'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 2100));
     await tester.pump();
-    expect(find.text('Que bom\nter você aqui.'), findsOneWidget);
-    expect(find.text('Entrar na minha conta'), findsOneWidget);
-    expect(find.text('Google'), findsOneWidget);
+    expect(find.text('Que bom ter você aqui.'), findsOneWidget);
+    expect(find.text('Entrar'), findsOneWidget);
+    expect(find.text('Explorar como visitante'), findsOneWidget);
   });
 
   testWidgets('visitante abre a home com conversas demonstrativas', (tester) async {
@@ -51,8 +51,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Lívia Martins').first);
     await tester.pumpAndSettle();
-    expect(find.text('MODO DE TESTE · mensagens ficam somente neste aparelho'), findsOneWidget);
-    expect(find.text('Escreva uma mensagem...'), findsOneWidget);
+    expect(find.textContaining('Modo de demonstração.'), findsOneWidget);
+    expect(find.text('Mensagem segura...'), findsOneWidget);
   });
 
   testWidgets('permite navegar do login para o cadastro', (tester) async {
@@ -61,7 +61,7 @@ void main() {
     await tester.tap(find.text('Criar conta'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 800));
-    expect(find.text('Sua próxima\nconversa começa aqui.'), findsOneWidget);
-    expect(find.text('SEU NOME'), findsOneWidget);
+    expect(find.text('Crie sua conta.'), findsOneWidget);
+    expect(find.text('Nome'), findsOneWidget);
   });
 }
