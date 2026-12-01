@@ -102,7 +102,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     Text('Acesso temporário para testes. Não cria uma conta.', textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant)),
                   ],
                   const SizedBox(height: 28),
-                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: [
                     Text('Ainda não tem uma conta? ', style: TextStyle(color: colors.onSurfaceVariant)),
                     TextButton(onPressed: () => context.go('/register'), child: const Text('Criar conta')),
                   ]),
